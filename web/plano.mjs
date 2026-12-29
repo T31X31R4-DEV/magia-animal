@@ -1,0 +1,11 @@
+// node plano.mjs http://localhost:7071   → app/static/plano: o Micro em cada humor e os lugares, tirados do jogo em 3D (para navegador sem WebGL). Precisa do playwright.
+import fs from "node:fs"; import { createRequire } from "node:module"; const { chromium } = createRequire(process.env.PW || "/opt/node22/lib/node_modules/")("playwright"), S = "../app/static/plano/"; fs.mkdirSync(S, { recursive: true });
+const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] }), g = await b.newPage({ viewport: { width: 1000, height: 700 } }); await g.goto(process.argv[2]); await g.waitForFunction("!document.querySelector('#carrega')");
+const salva = (n, u) => fs.writeFileSync(S + n + ".webp", Buffer.from(u.split(",")[1], "base64"));
+const tira = (o) => g.evaluate((o) => {
+  const P = window.palco, c = P.cam; P.r.setAnimationLoop(null); P.some(); P.pc = []; P.conf.count = P.agua.count = 0; P.r.setPixelRatio(1); P.r.setSize(o.w, o.h, false); const d = o.alt / (2 * Math.tan(15 * Math.PI / 180)), y = (o.pes - .5) * o.alt; c.aspect = o.w / o.h; c.position.set(0, y + (o.lugar ? .95 : .3), d); c.lookAt(0, y, 0); c.updateProjectionMatrix(); const m = P.micro;
+  if (o.lugar) { P.muda(o.lugar); m.grupo.visible = false; P.lugar.visible = true; } else { P.lugar.visible = false; m.grupo.visible = true; m.grupo.position.set(0, 0, 0); m.grupo.scale.setScalar(1); m.grupo.rotation.y = .36; m.olhar = [0, 0]; m.sente(o.humor); m.boca = o.boca; m.t = 0; for (let i = 0; i < 114; i++) { m.pisca = 2; m.anima(1 / 60); } if (o.humor === "festa") for (let i = 0; i < 4; i++) { m.pisca = 2; m.anima(1 / 60); } }
+  P.r.render(P.cena, c); return document.querySelector("#palco").toDataURL("image/webp", .88);
+}, o);
+for (const h of ["feliz", "pensa", "aponta", "festa", "poxa", "surpreso", "tampado"]) for (const f of [0, .75]) salva(`micro-${h}${f ? "-fala" : ""}`, await tira({ w: 560, h: 560, alt: 3.4, pes: .92, humor: h, boca: f }));
+for (const l of "jardim fazenda savana mata deserto rio lagoa praia gelo mar marAlto noite teia vulcao magia".split(" ")) salva("lugar-" + l, await tira({ w: 1440, h: 1080, alt: 6, pes: .6, lugar: l })); await b.close();

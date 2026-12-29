@@ -1,0 +1,1 @@
+{"name":"magia-animal-web","private":true,"type":"module","scripts":{"monta":"node monta.mjs"},"devDependencies":{"esbuild":"^0.25.0","three":"^0.180.0","@fontsource/baloo-2":"^5.0.0"}}
