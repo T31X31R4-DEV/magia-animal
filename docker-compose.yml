@@ -1,0 +1,16 @@
+services:
+  magia-animal:
+    build: .
+    image: magia-animal:1.2.1
+    container_name: magia-animal
+    restart: unless-stopped
+    ports:
+      - "7071:8000"          # troque só o número da esquerda se a porta 7071 já estiver em uso
+    volumes:
+      - ./dados:/dados       # o que o Micro aprendeu, o placar e os bichos novos
+    environment:
+      CONTATO: ""            # opcional: um site ou e-mail seu. A Wikipédia recomenda que o programa diga quem é ao buscar figuras; o que puser aqui vai para ela
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID, DAC_OVERRIDE, FOWNER]
+    mem_limit: 2g
