@@ -68,7 +68,3 @@ Ouvido: NVIDIA FastConformer pt (CC BY 4.0), convertido pelo sherpa-onnx. Voz: K
 - **Internet:** só o nome do bicho sai, para pt.wikipedia.org, commons.wikimedia.org e os endereços de imagem deles. O recorte e a pintura são locais (`app/figuras.py`). Sem internet, o jogo segue com o ovo. `CONTATO` no `docker-compose.yml` é opcional.
 - **Palpite errado:** ganha mais perguntas (3, 5 ou 6, conforme a dificuldade), faz pelo menos 3 antes de desistir enquanto houver o que perguntar, e pode dar 2, 3 ou 4 palpites.
 - Testes: `testes/teste_figuras.py`.
-
-## 1.2.1: a tela não apaga no meio da partida
-- O jogo pede ao aparelho para manter a tela acesa (Screen Wake Lock) desde o primeiro toque, e renova a cada toque ou resposta por voz. Depois de 10 minutos sem uso, solta.
-- Se o navegador recusar (antigo, endereço http, economia de bateria), toca um vídeo minúsculo e mudo, que também segura a tela na maioria dos aparelhos.

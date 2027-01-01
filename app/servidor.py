@@ -9,7 +9,7 @@ import ouvido, voz
 from bichos import NOMES, PERGUNTAS, cod_nome
 from jogo import Erro, Jogo
 
-VERSAO = "1.2.1"
+VERSAO = "1.2.0"
 AQUI = Path(__file__).parent / "static"
 DADOS = os.environ.get("DADOS", "/dados")
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; "
@@ -75,7 +75,7 @@ class App(BaseHTTPRequestHandler):
             corpo = gzip.compress(corpo, 6)
         self.send_response(cod)
         for k, v in (("Content-Type", tipo), ("Content-Length", len(corpo)), ("Cache-Control", cache), ("Content-Security-Policy", CSP), ("X-Content-Type-Options", "nosniff"), ("Referrer-Policy", "no-referrer"),
-                     ("Permissions-Policy", "microphone=(self), screen-wake-lock=(self), camera=(), geolocation=()"), *([("Content-Encoding", "gzip"), ("Vary", "Accept-Encoding")] if zipa else []), *mais):
+                     ("Permissions-Policy", "microphone=(self), camera=(), geolocation=()"), *([("Content-Encoding", "gzip"), ("Vary", "Accept-Encoding")] if zipa else []), *mais):
             self.send_header(k, str(v))
         self.end_headers()
         if self.command != "HEAD":

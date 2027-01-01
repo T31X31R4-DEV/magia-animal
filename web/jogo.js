@@ -1,5 +1,5 @@
 // O jogo. Feito para quem ainda não lê: tudo é falado, os botões são grandes e as figuras dizem o resto.
-import { Palco, pele3d, quemTemFigura } from "./cena.js"; import { som, acorda, fala, cala, boca, adianta, toca, mic, ligaMic, religaMic, desligaMic, escuta, paraOuvir } from "./som.js"; import { adultos } from "./adultos.js"; import { esquece3d } from "./corpo.js"; import { Plano } from "./plano.js"; import { acordado } from "./som.js"; import { usou } from "./acesa.js";
+import { Palco, pele3d, quemTemFigura } from "./cena.js"; import { som, acorda, fala, cala, boca, adianta, toca, mic, ligaMic, religaMic, desligaMic, escuta, paraOuvir } from "./som.js"; import { adultos } from "./adultos.js"; import { esquece3d } from "./corpo.js"; import { Plano } from "./plano.js"; import { acordado } from "./som.js";
 const $ = (s) => document.querySelector(s), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; return e; }, esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])), dorme = (ms) => new Promise((r) => setTimeout(r, ms)), sorteia = (l) => l[Math.floor(Math.random() * l.length)];
 export const I = {
   lapis: '<svg viewBox="0 0 48 48"><path d="M9 39l3-11L32 8l8 8-20 20zM27 13l8 8"/></svg>',
@@ -12,7 +12,7 @@ const JOGADOR = (() => { let s; try { s = sessionStorage.getItem("magia-sessao")
 const guarda = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch {} return null; };
 quemTemFigura((b) => bicho(b)?.figura);
 export async function api(c, j, m = {}) {
-  m = { ...m, "X-Jogador": JOGADOR }; if (/^jogo/.test(c)) usou();                 // responder por voz também é usar
+  m = { ...m, "X-Jogador": JOGADOR };
   const r = await fetch("/api/" + c, j === undefined ? { headers: m, signal: AbortSignal.timeout(25000) } : { signal: AbortSignal.timeout(25000),  method: "POST", headers: { ...(j instanceof ArrayBuffer ? { "Content-Type": "audio/wav" } : { "Content-Type": "application/json" }), ...m }, body: j instanceof ArrayBuffer ? j : JSON.stringify(j) });
   const d = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(d.erro || "falhou"), { status: r.status }); return d;
 }

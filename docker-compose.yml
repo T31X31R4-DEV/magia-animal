@@ -1,7 +1,7 @@
 services:
   magia-animal:
     build: .
-    image: magia-animal:1.2.1
+    image: magia-animal:1.2.0
     container_name: magia-animal
     restart: unless-stopped
     ports:
